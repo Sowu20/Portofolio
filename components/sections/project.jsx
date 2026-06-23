@@ -10,7 +10,7 @@ const PROJECTS = [
     status: 'Live', 
     github: 'https://github.com/Sowu20/resto-back', 
     demo: 'https://zamora-app.netlify.app/', 
-    image:'/image/zamora.png' 
+    image:'/image/zamora.jpg' 
   },
   { 
     title: 'TeraTech', 
@@ -18,7 +18,7 @@ const PROJECTS = [
     tags: ['WordPress'], 
     status: 'Live', 
     demo: 'https://teratechtg.com/',
-    image:'/image/teratech.png' 
+    image:'/image/teratech.jpg' 
   },
   { 
     title: 'Posey', 
@@ -26,7 +26,7 @@ const PROJECTS = [
     tags: ['Django','Vue.js','Cloudinary','Channel_Redis'], 
     status: 'Beta', github: 'https://github.com/Sowu20/posey-frontend', 
     demo: 'https://posey-frontend.vercel.app/',
-    image:'/image/posey.png' 
+    image:'/image/posey.jpg' 
   },
   {
     title: 'Cybell_Domas',
@@ -34,7 +34,7 @@ const PROJECTS = [
     tags: ['Next.js', 'Resend'],
     status: 'Live', github: 'https://github.com/Sowu20/Cybell-Domas',
     demo: 'https://cybell-domas.vercel.app/',
-    image: '/image/cybell_domas.png'
+    image: '/image/cybell_domas.jpg'
   },
 ]
 
@@ -66,8 +66,8 @@ function Card({ title, description, tags, status, github, demo, image }) {
           <Image 
             src={image} 
             alt={`Aperçu du projet ${title}`}
-            width={30}
-            height={30}
+            width={200}
+            height={200}
             style={{ width: '100%', height: '100%', objectFit: 'cover' }}
             priority
           />
