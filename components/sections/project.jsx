@@ -33,7 +33,7 @@ const PROJECTS = [
     description: "Développement d'un site web pour une association de sensibilisation de santé à travers des jeux",
     tags: ['Next.js', 'Resend'],
     status: 'Live', github: 'https://github.com/Sowu20/Cybell-Domas',
-    Demo: 'https://cybell-domas.vercel.app/',
+    demo: 'https://cybell-domas.vercel.app/',
     image: '/image/cybell_domas.png'
   },
 ]
