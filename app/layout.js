@@ -11,7 +11,7 @@ const jetbrainsMono = JetBrains_Mono({
 })
 
 export const metadata = {
-  title: 'Alex Martin — Full-stack Engineer',
+  title: 'SOWU Koffi Kelly - Développeur Web',
   description: 'Portfolio Next.js — projets, stack et contact.',
 }
 
