@@ -1,29 +1,26 @@
-'use client'
-
-const SOCIALS = [
-  { label:'GitHub', href: 'https://github.com/Sowu20' },
-  { label:'LinkedIn', href: 'https://www.linkedin.com/in/kelly-sowu-10084238b/' },
-  { label:'X', href: 'https://x.com/KellySowu89729' },
-]
+import { FOOTER_STACK, SOCIALS } from '@/constants'
 
 export default function Footer() {
   return (
-    <footer style={{ borderTop: '1px solid var(--border)', padding: '2rem 0', marginTop: '6rem' }}>
-      <div style={{ maxWidth: 1024, margin: '0 auto', padding: '0 1.5rem', display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: 16 }}>
-        <p style={{ fontSize: 12, fontFamily: 'var(--font-mono)', color: 'var(--muted)' }}>
-          &copy; {new Date().getFullYear()} SOWU Koffi Kelly &mdash; construit avec{' '}
-          <span style={{ color: 'var(--indigo)' }}>Next.js</span>
-        </p>
-        <div style={{ display: 'flex', gap: 20 }}>
-          {SOCIALS.map(({ label, href }) => (
-            <a key={label} href={href} target="_blank" rel="noopener noreferrer"
-              style={{ fontSize: 12, color: 'var(--muted)', textDecoration: 'none' }}
-              onMouseOver={e => e.target.style.color='var(--indigo)'}
-              onMouseOut={e => e.target.style.color='var(--muted)'}
-            >{label}</a>
-          ))}
+    <footer className="site-footer">
+        <div className="shell footer-grid">
+            <div>
+                <strong className="footer-brand">SOWU Koffi Kelly <span>Backend &amp; Fullstack</span></strong>
+                <p>Ingénieur spécialisé en architectures backend distribuées, APIs haute performance et applications web robustes axées sur la fiabilité et la scalabilité.</p>
+            </div>
+            <div>
+                <h4>Stack principale</h4>
+                <div className="footer-tags">{FOOTER_STACK.map(item => <span className="tag" key={item}>{item}</span>)}</div>
+            </div>
+            <div>
+                <h4>Réseaux &amp; code</h4>
+                <div className="footer-socials">{SOCIALS.map(social => <a href={social.href} target="_blank" rel="noopener noreferrer" key={social.label}>{social.label}</a>)}</div>
+            </div>
         </div>
-      </div>
+        <div className="shell footer-bottom">
+            <span>© {new Date().getFullYear()} SOWU Koffi Kelly — construit avec Next.js</span>
+            <span>Systèmes opérationnels • Latence nominale</span>
+        </div>
     </footer>
   )
 }

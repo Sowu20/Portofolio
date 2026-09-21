@@ -1,39 +1,90 @@
-'use client'
-
-const STACK = [
-  { cat: 'Frontend', items: ['Next.js','Vue.js'] },
-  { cat: 'Backend',  items: ['Node.js','Django','MongoDB'] },
-]
+import { EXPERIENCE, STACK } from '@/constants'
 
 export default function About() {
-  return (
-    <section id="about" style={{ maxWidth: 1024, margin: '0 auto', padding: '5rem 1.5rem', borderTop: '1px solid var(--border)' }}>
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '4rem' }}>
-        <div>
-          <h2 style={{ fontSize: 24, fontWeight: 500, marginBottom: 20 }}>A propos</h2>
-          <p style={{ color: 'var(--muted)', lineHeight: 1.85, marginBottom: 16, fontSize: 15 }}>
-            1 ans d’experience a construire des solutions web du prototype au deploiement. Je met en place des fonctionnalités et sécurités à travers des APIRest pour le bon fonction des interfaces web.
-          </p>
-          <p style={{ color: 'var(--muted)', lineHeight: 1.85, marginBottom: 28, fontSize: 15 }}>
-            Base à Tsévié, disponible en remote ou hybride.
-          </p>
-          <a href="#contact" style={{ fontSize: 13, color: 'var(--indigo)', textDecoration: 'none', fontWeight: 500 }}>
-            Travailler ensemble
-          </a>
-        </div>
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 28 }}>
-          {STACK.map(({ cat, items }) => (
-            <div key={cat}>
-              <p style={{ fontSize: 11, fontFamily: 'var(--font-mono)', color: 'var(--muted)', marginBottom: 10, letterSpacing: '0.06em', textTransform: 'uppercase' }}>{cat}</p>
-              <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
-                {items.map(item => (
-                  <span key={item} style={{ fontSize: 12, padding: '5px 11px', border: '1px solid var(--border)', borderRadius: 7, color: 'var(--text)', background: 'var(--surface)' }}>{item}</span>
-                ))}
-              </div>
+  return <>
+    <section id="stack" className="section stack-section">
+        <div className="shell">
+            <div className="section-heading">
+                <div>
+                    <div className="eyebrow">Stack &amp; écosystème</div>
+                    <h2>Maîtrise Technique &amp; Stack de Production</h2>
+                </div>
+                <p>Des outils éprouvés pour garantir performance, lisibilité du code et maintenabilité logicielle.</p>
             </div>
-          ))}
+            <div className="stack-grid">
+                {STACK.map(group => 
+                    <div className="stack-card glass-card" key={group.title}>
+                        <div className="stack-card-title">
+                            <span>{group.icon}</span>
+                            <div>
+                                <h3>{group.title}</h3>
+                                <small>{group.note}</small>
+                            </div>
+                        </div>
+                        <div className="stack-items">
+                            {group.items.map(item => <div key={item[0]}>
+                                <strong>{item[0]}</strong>
+                                <small>{item[1]}</small>
+                        </div>)}
+                    </div>
+                </div>)}
+            </div>
         </div>
-      </div>
     </section>
-  )
+    
+    <section id="experience" className="section experience-section">
+        <div className="shell">
+            <div className="section-heading">
+                <div>
+                    <div className="eyebrow">Parcours professionnel</div>
+                    <h2>Expériences &amp; Étapes Clés</h2>
+                </div>
+                <p>Des missions orientées produit et infrastructure, de la modélisation jusqu’à la mise en production.</p>
+            </div>
+            <div className="timeline">
+                {EXPERIENCE.map(item => (
+                    <article className="timeline-item" key={`${item[0]}-${item[1]}`}>
+                        <div className="timeline-dot" />
+                        <div className="timeline-head">
+                            <h3>{item[0]} <span>• {item[1]}</span></h3>
+                            <time>{item[2]}</time>
+                        </div>
+                        <p>{item[3]}</p>
+                        <div className="project-tags">
+                            {item[4].map(tag => (
+                                <span className="tag" key={tag}>
+                                    {tag}
+                                </span>
+                            ))}
+                        </div>
+                    </article>
+                ))}
+            </div>
+        </div>
+    </section>
+
+    <section id="about" className="section about-section">
+        <div className="shell about-grid">
+            <div>
+                <div className="eyebrow">À propos de moi</div>
+                <h2>Concevoir des architectures fiables et pérennes.</h2>
+                <p>1 an d’expérience à construire des solutions web du prototype au déploiement. Je mets en place des fonctionnalités et sécurités à travers des API REST pour le bon fonctionnement des interfaces web.</p>
+                <p>Mon approche combine rigueur technique dans la modélisation backend et attention aux détails d’intégration côté client.</p>
+                <div className="about-facts">
+                    <span>⌖ <b>Tsévié (Togo)</b></span>
+                    <span>◷ <b>GMT+0</b></span>
+                    <span>◉ <b>Remote ou Hybride</b></span>
+                </div>
+            </div>
+            <div className="quality-card glass-card">
+                <span className="eyebrow">Code &amp; qualité</span>
+                <h3>Engagement &amp; Qualité</h3>
+                <p>Code propre, architecture scalable, livraisons documentées et tests d’intégration systématiques.</p>
+                <a href="#contact" className="btn btn-secondary">
+                    Discuter d’une mission ↗
+                </a>
+            </div>
+        </div>
+    </section>
+  </>
 }

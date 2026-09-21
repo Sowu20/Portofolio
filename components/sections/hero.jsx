@@ -1,95 +1,85 @@
-'use client'
-
-import Image from "next/image"
-
-const STACK_TAGS = ['Next.js','Node.js','Vue.js','Django']
+import { STACK_TAGS } from '@/constants'
 
 export default function Hero() {
   return (
-    <section style={{ maxWidth: 1024, margin: '0 auto', padding: '7rem 1.5rem 5rem', background: '#0a0b10' }}>
-      
-      <div style={{ marginBottom: 32 }}>
-        <span style={{ display: 'inline-flex', alignItems: 'center', gap: 8, fontSize: 12, fontFamily: 'var(--font-mono)', padding: '5px 14px', borderRadius: 999, background: '#ECFDF5', color: '#065F46', border: '1px solid #A7F3D0' }}>
-          <span className="animate-pulse-dot" style={{ width: 7, height: 7, borderRadius: '50%', background: '#10B981', flexShrink: 0 }} />
-          Disponible pour de nouveaux projets
-        </span>
-      </div>
-
-      <h1 className="animate-fade-up" style={{ fontSize: 'clamp(3rem, 9vw, 6rem)', fontWeight: 500, letterSpacing: '-0.03em', lineHeight: 1, marginBottom: 40, color: 'white', animationDelay: '0.05s' }}>
-        Développeur Web
-      </h1>
-
-      <div className="animate-fade-up" style={{ position: 'relative', marginBottom: 44, animationDelay: '0.15s', width: '100%' }}>
-        <span style={{ fontSize: 22, color: 'var(--indigo)', opacity: 0.7, position: 'absolute', top: -35, left: 0 }}>&lt;/&gt;</span>
-        <div style={{ 
-          float: 'right', 
-          marginLeft: 40, 
-          marginBottom: 20, 
-          position: 'relative', 
-          width: 240,
-          height: 240, 
-          borderRadius: '50%', 
-          overflow: 'hidden', 
-          border: '6px solid var(--indigo-light)', 
-          boxShadow: '0 20px 50px -10px rgba(0, 0, 0, 0.5)',
-          marginTop: 10 
-        }}>
-          <Image 
-            src="/image/profil.jpg" 
-            alt="Profil"
-            fill
-            sizes="240px"
-            style={{ objectFit: 'cover' }}
-            priority
-          />
+    <section id="hero" className="hero-section">
+      <div className="shell">
+        <div className="hero-status animate-fade-up">
+            <span className="animate-pulse-dot" /> 
+            Disponible pour de nouveaux projets
         </div>
-
-        <div style={{ color: 'var(--muted)', fontSize: 18, lineHeight: 1.6, maxWidth: 700 }}>
-          <p style={{ margin: 0 }}>
-            Je suis développeur web spécialisé dans les technologies backend, avec une expérience en Vue.js, Django et Node.js. Au cours de ma courte expérience professionnelle, j’ai contribué à des projets d’optimisation des performances et d’amélioration de l’expérience utilisateur. Que vous ayez besoin d’une solution fiable pour votre application web ou que vous souhaitiez améliorer des projets existants, je suis à votre disposition. Parlons-en et voyons comment je peux concrétiser votre vision.
-          </p>
+        <div className="hero-location animate-fade-up">
+            Tsévié (Togo) [GMT+0] <span>•</span> Remote &amp; Hybride
         </div>
+        <div className="hero-grid">
+          <div className="hero-copy animate-fade-up">
+            <div className="hero-kicker">
+                <span>Portfolio Personnel</span>
+                <span>v2.5.0</span>
+            </div>
+            <h1>SOWU Koffi Kelly <strong>Développeur Web &amp; Backend</strong></h1>
+            <p>Je conçois des architectures backend fiables, des APIs performantes et des interfaces web modernes et réactives. Fort d’une expertise pratique en Node.js, Django, Next.js et Vue.js, j’accompagne vos projets du prototype à la mise en production sécurisée.</p>
+            <div className="hero-actions">
+                <a href="#projects" className="btn btn-primary">
+                    Voir mes projets <span>→</span>
+                </a>
+                <a href="#contact" className="btn btn-secondary">◇ Me contacter</a>
+            </div>
+            <div className="hero-stack">
+                <span>Technologies de prédilection</span>
+                {STACK_TAGS.map(tag => <span className="tag" key={tag}>{tag}</span>)}
+            </div>
+          </div>
+          <div className="code-window glass-card animate-fade-up">
+            <div className="code-window-top">
+                <span>kelly@engine: ~/services/api</span>
+                <b>200 OK</b>
+            </div>
+            <pre><code>{`// Production Ready Handler • Node.js / Express
+import { Router, Request, Response } from 'express';
+import { verifyJWT, rateLimiter } from '@guard/auth';
 
-        <div style={{ clear: 'both' }}></div>
-        <span style={{ fontSize: 22, color: 'var(--indigo)', opacity: 0.7, display: 'block', marginTop: 15, textAlign: 'left' }}>&lt;/&gt;</span>
+const api = Router();
+api.use(rateLimiter({ windowMs: 15 * 60 * 1000, max: 100 }));
+
+api.post('/v1/orders', verifyJWT, async (req, res) => {
+  const { menuId, client, amount } = req.body;
+  await redisQueue.publish('order:created', { menuId });
+  return res.status(201).json({ status: "dispatched", latency_ms: 14.8, worker: "cluster-sowu-prod-01" });
+});`}</code></pre>
+            <div className="code-window-bottom">
+                <span>● Socket Stream: Active</span>
+                <small>TypeScript 5.x</small>
+            </div>
+            <div className="latency">
+                <span>↯</span>
+                <div>
+                    <small>Latence API moyenne</small><strong>&lt; 25ms nominale</strong>
+                </div>
+            </div>
+          </div>
+        </div>
+        <div className="stats-grid">
+            <div className="stat-card glass-card">
+                <span>⌘</span>
+                <div>
+                    <strong>1+ an</strong><small>D&apos;expérience concrète : du prototype au déploiement live</small>
+                </div>
+            </div>
+            <div className="stat-card glass-card">
+                <span>↗</span>
+                <div>
+                    <strong>3+ projets</strong><small>Déployés avec succès en environnement live et production</small>
+                </div>
+            </div>
+            <div className="stat-card glass-card">
+                <span>◈</span>
+                <div>
+                    <strong>Backend &amp; APIs</strong><small>Fiabilité des données, architecture REST et WebSockets</small>
+                </div>
+            </div>
+        </div>
       </div>
-
-      {/* Boutons CTA */}
-      <div className="animate-fade-up" style={{ display: 'flex', gap: 14, flexWrap: 'wrap', marginBottom: 64, animationDelay: '0.25s' }}>
-        <a href="#projects" className="btn-primary">Voir mes projets</a>
-        <a href="#contact"  className="btn-outline">Me contacter</a>
-      </div>
-
-      {/* Stack Tags */}
-      <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
-        {STACK_TAGS.map(tag => (
-          <span key={tag} style={{ fontSize: 11, fontFamily: 'var(--font-mono)', padding: '4px 10px', border: '1px solid var(--border)', borderRadius: 6, color: 'var(--muted)' }}>
-            {tag}
-          </span>
-        ))}
-      </div>
-
-      {/* Styles CSS */}
-      <style>{`
-        :root {
-          --indigo: #6366f1;
-          --indigo-light: rgba(99, 102, 241, 0.2);
-          --muted: #b0b0cc;
-          --border: #333344;
-          --text: #eee;
-        }
-
-        .btn-primary { padding: 14px 30px; background: var(--indigo); color: #fff; font-size: 15px; font-weight: 500; border-radius: 12px; text-decoration: none; transition: opacity .2s; }
-        .btn-primary:hover { opacity: .85; }
-        .btn-outline { padding: 14px 30px; border: 1px solid var(--border); color: var(--text); font-size: 15px; border-radius: 12px; text-decoration: none; transition: border-color .2s, color .2s; }
-        .btn-outline:hover { border-color: var(--indigo); color: var(--indigo); }
-
-        @keyframes pulse-dot {
-          0%, 100% { opacity: 1; }
-          50% { opacity: 0.4; }
-        }
-        .animate-pulse-dot { animation: pulse-dot 1.5s infinite; }
-      `}</style>
     </section>
   )
 }
